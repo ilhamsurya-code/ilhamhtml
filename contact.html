@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Halaman Utama</a></li>
+            <li><a href="about.html">Tentang Saya</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+    <section>
+        <h1>Hubungi Saya</h1>
+        <p>Jika Anda memiliki pertanyaan atau ingin berkolaborasi, isi form di bawah ini! Pesan akan dibuka di WhatsApp untuk dikirim.</p>
+        <div id="responseMessage"></div> <!-- Tempat untuk pesan konfirmasi -->
+        <form id="contactForm">
+            <input type="text" id="nama" name="nama" placeholder="Nama Anda" required>
+            <input type="email" id="email" name="email" placeholder="Email Anda" required>
+            <textarea id="pesan" name="pesan" placeholder="Pesan Anda" rows="5" required></textarea>
+            <button type="submit">Kirim ke WhatsApp</button>
+        </form>
+    </section>
+    <canvas id="particleCanvas"></canvas>
+    <script src="script.js"></script>
+    <!-- Script untuk menangani form dan buka WhatsApp -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah reload halaman
+
+            // Ambil nilai dari form
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const pesan = document.getElementById('pesan').value;
+
+            // Buat pesan WhatsApp pra-isi
+            const whatsappMessage = `Halo! Nama: ${nama}, Email: ${email}, Pesan: ${pesan}`;
+            const whatsappURL = `https://wa.me/62881024808208?text=${encodeURIComponent(whatsappMessage)}`; // Nomor WhatsApp Anda
+
+            // Buka WhatsApp di tab baru
+            window.open(whatsappURL, '_blank');
+
+            // Tampilkan pesan konfirmasi
+            document.getElementById('responseMessage').innerHTML = '<p style="color: green;">Pesan telah dibuka di WhatsApp! Kirim manual untuk menyelesaikan.</p>';
+            document.getElementById('contactForm').reset(); // Reset form
+        });
+    </script>
+</body>
+</html>
